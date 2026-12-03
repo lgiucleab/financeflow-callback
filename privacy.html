@@ -18,7 +18,7 @@ header{max-width:44rem;margin:2rem auto 0;padding:0 .5rem}
 </head>
 <body><header><div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0.3" x2="1" y2="0.7"><stop offset="0" stop-color="var(--teal)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient><clipPath id="orb"><circle cx="30" cy="30" r="26"/></clipPath></defs><circle cx="30" cy="30" r="26" fill="currentColor" opacity=".12"/><g clip-path="url(#orb)"><path d="M-6 34 C 8 24, 22 44, 66 26 L66 66 L-6 66 Z" fill="url(#lq)"/></g><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><ellipse cx="21" cy="15" rx="7" ry="3.2" fill="#fff" opacity=".45" transform="rotate(-28 21 15)"/></svg>FinanceFlow</div></header><main>
 <h1>Privacy policy</h1>
-<p class="muted">FinanceFlow, a personal finance app · Last updated 9 November 2026</p>
+<p class="muted">FinanceFlow, a personal finance app · Last updated 3 December 2026</p>
 
 <h2>Who this applies to</h2>
 <p>FinanceFlow is a desktop application built and used by one individual for managing <strong>their own</strong> finances. It is not offered to the public, is not a commercial service, and has no other users.</p>
@@ -29,18 +29,21 @@ header{max-width:44rem;margin:2rem auto 0;padding:0 .5rem}
 <h2>Where it is stored</h2>
 <ul>
   <li>All data is stored <strong>only on the user's own computer</strong>, in a database encrypted with a key derived from the user's master password (AES-256 via SQLCipher).</li>
-  <li>There is <strong>no FinanceFlow server</strong>. No financial data is sent to, stored by, or shared with the app's author or any third party, other than the requests made to Enable Banking and the bank to fetch it.</li>
+  <li><strong>Optional sync between the user's own computers.</strong> It is off unless the user turns it on. Each change is then encrypted on the computer (XChaCha20-Poly1305), with a key that only the user's own devices hold, before it is sent to FinanceFlow's sync server. The server and its database store only these encrypted records: they cannot read amounts, names, descriptions or attachments.</li>
+  <li>To run sync, the server also keeps the account's email address (and the Google account identifier when signing in with Google), each computer's name and platform and when it was last seen, and sign-in sessions and email codes, which are stored only as one-way hashes.</li>
+  <li>No financial data is shared in readable form with the app's author or any third party, other than the requests made to Enable Banking and the bank to fetch it.</li>
   <li>FinanceFlow never sees or stores bank login passwords; you authenticate directly with your bank.</li>
 </ul>
 
 <h2>Third parties</h2>
 <ul>
   <li><strong>Enable Banking Oy</strong> processes the bank connection under its own <a href="https://enablebanking.com/privacy/">privacy policy</a>.</li>
+  <li><strong>Google Cloud</strong> (Cloud Run, Madrid region) runs the sync server; <strong>Supabase</strong> (database in the EU, Ireland) stores the encrypted sync records and the account details above; <strong>Resend</strong> delivers the email sign-in codes and therefore receives the email address. When the user chooses "Continue with Google", <strong>Google</strong> confirms their identity.</li>
   <li><strong>GitHub Pages</strong> serves this site and the one-page redirect used after bank login. That page reads the authorisation code from the address and passes it to the app on the same computer; it stores nothing and contains no analytics or tracking. GitHub may keep standard server logs.</li>
 </ul>
 
 <h2>Retention and deletion</h2>
-<p>Data stays until the user deletes it in the app (individual transactions, accounts, or everything). Removing a bank connection in the app also asks Enable Banking to end the consent. Bank consents expire automatically after at most 180 days.</p>
+<p>Data stays until the user deletes it in the app (individual transactions, accounts, or everything). Removing a bank connection in the app also asks Enable Banking to end the consent. Bank consents expire automatically after at most 180 days. Turning sync off on a computer stops it syncing but does not erase the encrypted copy on the server; that copy and the account stay until the user deletes them, and the user owns the sync database and can delete it at any time. Removing a computer from sync signs it out and replaces the sync key.</p>
 
 <h2>Your rights</h2>
 <p>As the only user is also the data controller of their own data, there is no data held by anyone else to access, correct or erase. For questions about the bank connection, contact Enable Banking or your bank.</p>
@@ -49,7 +52,7 @@ header{max-width:44rem;margin:2rem auto 0;padding:0 .5rem}
 
 <h1 lang="es">Política de privacidad</h1>
 <div lang="es">
-<p class="muted">FinanceFlow, una app de finanzas personales · Actualizada el 9 de noviembre de 2026</p>
+<p class="muted">FinanceFlow, una app de finanzas personales · Actualizada el 3 de diciembre de 2026</p>
 <h2>A quién se aplica</h2>
 <p>FinanceFlow es una aplicación de escritorio creada y usada por una sola persona para gestionar <strong>sus propias</strong> finanzas. No se ofrece al público, no es un servicio comercial y no tiene más usuarios.</p>
 <h2>Qué datos trata</h2>
@@ -57,16 +60,19 @@ header{max-width:44rem;margin:2rem auto 0;padding:0 .5rem}
 <h2>Dónde se guardan</h2>
 <ul>
   <li>Todos los datos se guardan <strong>solo en el ordenador del usuario</strong>, en una base de datos cifrada con una clave derivada de su contraseña maestra (AES-256 mediante SQLCipher).</li>
-  <li><strong>No hay servidor de FinanceFlow.</strong> Ningún dato financiero se envía, guarda ni comparte con el autor de la app ni con terceros, salvo las peticiones a Enable Banking y al banco para obtenerlos.</li>
+  <li><strong>Sincronización opcional entre los ordenadores del propio usuario.</strong> Está desactivada salvo que el usuario la active. Entonces cada cambio se cifra en el ordenador (XChaCha20-Poly1305), con una clave que solo tienen los dispositivos del usuario, antes de enviarse al servidor de sincronización de FinanceFlow. El servidor y su base de datos solo guardan esos registros cifrados: no pueden leer importes, nombres, conceptos ni adjuntos.</li>
+  <li>Para funcionar, el servidor guarda además el correo de la cuenta (y el identificador de la cuenta de Google si se entra con Google), el nombre y sistema de cada ordenador y cuándo se usó por última vez, y las sesiones y los códigos de acceso por correo, guardados solo como resúmenes irreversibles (hashes).</li>
+  <li>Ningún dato financiero se comparte de forma legible con el autor de la app ni con terceros, salvo las peticiones a Enable Banking y al banco para obtenerlos.</li>
   <li>FinanceFlow nunca ve ni guarda las contraseñas del banco: te identificas directamente con tu banco.</li>
 </ul>
 <h2>Terceros</h2>
 <ul>
   <li><strong>Enable Banking Oy</strong> gestiona la conexión bancaria según su propia <a href="https://enablebanking.com/privacy/">política de privacidad</a>.</li>
+  <li><strong>Google Cloud</strong> (Cloud Run, región de Madrid) ejecuta el servidor de sincronización; <strong>Supabase</strong> (base de datos en la UE, Irlanda) guarda los registros cifrados y los datos de cuenta indicados arriba; <strong>Resend</strong> envía los códigos de acceso por correo y por tanto recibe la dirección de correo. Si el usuario elige «Continuar con Google», <strong>Google</strong> confirma su identidad.</li>
   <li><strong>GitHub Pages</strong> sirve este sitio y la página de redirección usada tras iniciar sesión en el banco. Esa página lee el código de autorización de la dirección y lo pasa a la app en el mismo ordenador; no guarda nada y no tiene analítica ni seguimiento. GitHub puede conservar registros estándar de sus servidores.</li>
 </ul>
 <h2>Conservación y borrado</h2>
-<p>Los datos se conservan hasta que el usuario los borra en la app (movimientos, cuentas o todo). Quitar una conexión bancaria en la app pide también a Enable Banking que termine el consentimiento. Los consentimientos bancarios caducan solos en un máximo de 180 días.</p>
+<p>Los datos se conservan hasta que el usuario los borra en la app (movimientos, cuentas o todo). Quitar una conexión bancaria en la app pide también a Enable Banking que termine el consentimiento. Los consentimientos bancarios caducan solos en un máximo de 180 días. Desactivar la sincronización en un ordenador hace que deje de sincronizar, pero no borra la copia cifrada del servidor; esa copia y la cuenta se conservan hasta que el usuario las borra, y el usuario es el dueño de la base de datos de sincronización y puede borrarla cuando quiera. Quitar un ordenador de la sincronización cierra su sesión y cambia la clave de sincronización.</p>
 <h2>Tus derechos</h2>
 <p>Como el único usuario es también el responsable de sus propios datos, no hay datos en poder de nadie más que consultar, corregir o borrar. Para dudas sobre la conexión bancaria, contacta con Enable Banking o con tu banco.</p>
 </div>
