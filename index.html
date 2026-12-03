@@ -4,42 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vIjGf71/Tq5l5uhN0f7kGrGwI1XKVgmQ/Kja770XecI='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bA1U/UHZFbt2dOkp1v6Dw79hFQuSoLwxe9ynfxcJ8yc='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>FinanceFlow · Back to the app</title>
 <style>
-  :root { color-scheme: light dark; --bg:#f5f6f8; --card:#fff; --text:#14171f; --muted:#5e6573; --primary:#1e3a5f; --fg:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e1116; --card:#151a21; --text:#e7eaf0; --muted:#8b93a1; --primary:#5b8def; --fg:#0e1116; } }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, sans-serif; }
-  main { max-width:30rem; margin:1rem; padding:2rem; background:var(--card); border-radius:12px; }
-  h1 { font-size:1.4rem; margin:0 0 .5rem; }
-  p { color:var(--muted); }
-  a.button { display:inline-block; padding:.6rem 1rem; border-radius:8px; background:var(--primary); color:var(--fg); text-decoration:none; font-weight:600; }
-  code { display:block; margin-top:.5rem; padding:.6rem; border-radius:8px; background:var(--bg); word-break:break-all; font-size:12px; }
+:root{color-scheme:light dark;--bg:#f4f4f5;--card:#fff;--text:#0a0a0a;--muted:#636363;--line:#e4e4e7;--blue:#0071e3;--blue-hover:#0062c4;--green:#1e7d36;--red:#d70015;--teal:#0d9488;--violet:#7c3aed}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#181818;--text:#f5f5f5;--muted:#8f8f8f;--line:#262626;--green:#30d158;--red:#ff453a;--teal:#5eead4;--violet:#8b5cf6}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px;color:var(--text)}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .5rem}
+h2{font-size:1.05rem;letter-spacing:-.01em;margin:2rem 0 .4rem}
+p,li{color:var(--text)}
+.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+body{display:grid;place-items:center;padding:1rem}
+main{width:100%;max-width:27rem;background:var(--card);border-radius:22px;padding:2rem;box-shadow:0 0 0 1px var(--line),0 24px 60px -28px rgb(0 0 0/.35);animation:in .6s cubic-bezier(.32,.72,0,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.status{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:1.6rem 0 1rem;background:color-mix(in oklab,var(--blue) 14%,transparent);color:var(--blue)}
+.status svg{width:22px;height:22px}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+[data-state=cancel] .status{background:color-mix(in oklab,var(--muted) 16%,transparent);color:var(--muted)}
+[data-state=fail] .status{background:color-mix(in oklab,var(--red) 14%,transparent);color:var(--red)}
+[data-state=none] .status{background:color-mix(in oklab,var(--muted) 16%,transparent);color:var(--muted)}
+.icon{display:none}
+[data-state=go] .i-go,[data-state=cancel] .i-cancel,[data-state=fail] .i-fail,[data-state=none] .i-none{display:block}
+#body{color:var(--muted);margin:0}
+#detail:empty{display:none}
+#detail{font-size:13px;color:var(--red);margin:.6rem 0 0}
+.button{display:flex;justify-content:center;margin-top:1.5rem;padding:.7rem 1rem;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;transition:transform .1s ease-out,background .15s}
+.button:hover{background:var(--blue-hover)}.button:active{transform:scale(.97)}
+[data-state=none] .button,[data-state=none] details{display:none}
+details{margin-top:1.2rem;font-size:13px;color:var(--muted)}
+summary{cursor:pointer}
+.copybox{display:flex;gap:.5rem;align-items:flex-start;margin-top:.6rem;padding:.6rem .7rem;border-radius:10px;background:var(--bg)}
+code{flex:1;word-break:break-all;font:12px/1.45 ui-monospace,"SF Mono",Menlo,monospace;color:var(--text)}
+#copy{border:0;border-radius:8px;padding:.3rem .6rem;background:var(--card);color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+.foot{margin:1.6rem 0 0;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){main,.spin{animation:none}}
 </style>
 </head>
-<body>
+<body data-state="go">
 <main>
+  <div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0.3" x2="1" y2="0.7"><stop offset="0" stop-color="var(--teal)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient><clipPath id="orb"><circle cx="30" cy="30" r="26"/></clipPath></defs><circle cx="30" cy="30" r="26" fill="currentColor" opacity=".12"/><g clip-path="url(#orb)"><path d="M-6 34 C 8 24, 22 44, 66 26 L66 66 L-6 66 Z" fill="url(#lq)"/></g><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><ellipse cx="21" cy="15" rx="7" ry="3.2" fill="#fff" opacity=".45" transform="rotate(-28 21 15)"/></svg>FinanceFlow</div>
+  <div class="status" aria-hidden="true">
+    <svg class="icon i-go spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>
+    <svg class="icon i-cancel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <svg class="icon i-fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+    <svg class="icon i-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+  </div>
   <h1 id="title">Returning to FinanceFlow…</h1>
-  <p id="body">Your bank sent you back. FinanceFlow should open by itself.</p>
-  <p><a class="button" id="open" href="#">Open FinanceFlow</a></p>
-  <p id="manual">If FinanceFlow doesn't open, copy this address and paste it in FinanceFlow's “Connect bank” window:<code id="url"></code></p>
+  <p id="body">Your bank is done. FinanceFlow should open by itself and finish connecting the account.</p>
+  <p id="detail"></p>
+  <a class="button" id="open" href="#">Open FinanceFlow</a>
+  <details><summary id="manual-text">Didn't open? Copy this address and paste it in FinanceFlow's “Connect bank” window:</summary>
+    <div class="copybox"><code id="url"></code><button type="button" id="copy">Copy</button></div>
+  </details>
+  <p class="foot" id="foot">This page stores nothing and has no analytics.</p>
 </main>
 <script>
 // Forwards only the OAuth result (code/state or error) to the desktop app. Nothing is stored or sent anywhere else.
 (function () {
+  var es = /^es\b/i.test(navigator.language || "");
+  var T = es ? {
+    go: ["Volviendo a FinanceFlow…", "Tu banco ha terminado. FinanceFlow debería abrirse solo y acabar de conectar la cuenta."],
+    cancel: ["Conexión cancelada", "No se ha conectado nada. Vuelve a FinanceFlow para intentarlo de nuevo cuando quieras."],
+    fail: ["Tu banco ha indicado un problema", "No se ha podido conectar. Vuelve a FinanceFlow para verlo e intentarlo de nuevo."],
+    none: ["Nada que reenviar", "Esta página solo sirve como final de una conexión bancaria iniciada en FinanceFlow."],
+    open: "Abrir FinanceFlow",
+    manual: "¿No se abre? Copia esta dirección y pégala en la ventana «Conectar banco» de FinanceFlow:",
+    copy: "Copiar", copied: "Copiado",
+    foot: "Esta página no guarda nada y no tiene analítica."
+  } : {
+    go: ["Returning to FinanceFlow…", "Your bank is done. FinanceFlow should open by itself and finish connecting the account."],
+    cancel: ["Connection cancelled", "Nothing was connected. Go back to FinanceFlow to try again whenever you like."],
+    fail: ["Your bank reported a problem", "The account couldn't be connected. Go back to FinanceFlow to see why and try again."],
+    none: ["Nothing to forward", "This page only works as the end of a bank connection started in FinanceFlow."],
+    open: "Open FinanceFlow",
+    manual: "Didn't open? Copy this address and paste it in FinanceFlow's “Connect bank” window:",
+    copy: "Copy", copied: "Copied",
+    foot: "This page stores nothing and has no analytics."
+  };
+  document.documentElement.lang = es ? "es" : "en";
+  var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search), out = new URLSearchParams();
   var safe = /^[A-Za-z0-9._~\-]{1,2048}$/;
   ["code", "state", "error"].forEach(function (k) { var v = q.get(k); if (v && safe.test(v)) out.set(k, v); });
   var desc = q.get("error_description"); if (desc) out.set("error_description", desc.slice(0, 300));
   var target = "financeflow://bank-callback?" + out.toString();
-  document.getElementById("open").href = target;
-  document.getElementById("url").textContent = location.href;
-  if (!out.has("state")) {
-    document.getElementById("title").textContent = "Nothing to forward";
-    document.getElementById("body").textContent = "This page only works as the end of a bank connection started in FinanceFlow.";
-    document.getElementById("open").style.display = "none";
-    return;
-  }
+  var err = out.get("error");
+  var kind = !out.has("state") ? "none" : !err ? "go" : /access_denied|cancel/i.test(err) ? "cancel" : "fail";
+  document.body.dataset.state = kind;
+  $("title").textContent = T[kind][0];
+  $("body").textContent = T[kind][1];
+  $("detail").textContent = kind === "fail" && desc ? desc.slice(0, 300) : "";
+  $("open").textContent = T.open;
+  $("open").href = target;
+  $("manual-text").textContent = T.manual;
+  $("url").textContent = location.href;
+  $("copy").textContent = T.copy;
+  $("foot").textContent = T.foot;
+  $("copy").addEventListener("click", function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $("copy").textContent = T.copied; });
+  });
+  if (kind === "none") return;
   location.href = target;
 })();
 </script>
